@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T00:00:00Z",
+  "title": "Design System: Armour Technocast India",
+  "extensions": {
+    "colorMeta": {
+      "ground": { "role": "neutral", "displayName": "Graphite", "canonical": "#1d2024", "tonalRamp": ["#0f1113", "#1d2024", "#262a30", "#3a4046", "#6b737b", "#9aa1a8", "#c3c8ce", "#eef0f2"] },
+      "ground-2": { "role": "neutral", "displayName": "Graphite Lifted", "canonical": "#262a30" },
+      "rule": { "role": "neutral", "displayName": "Hairline", "canonical": "#3a4046" },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#eef0f2" },
+      "ink-2": { "role": "neutral", "displayName": "Ink Muted", "canonical": "#c3c8ce" },
+      "straw": { "role": "primary", "displayName": "Pale Straw", "canonical": "#e6c97a", "tonalRamp": ["#2e2610", "#54441a", "#7d6628", "#a58a3d", "#c7a954", "#e6c97a", "#f1dc9b", "#faf0cf"] },
+      "straw-hover": { "role": "primary", "displayName": "Straw Hover", "canonical": "#f1dc9b" },
+      "bronze": { "role": "secondary", "displayName": "Bronze", "canonical": "#c78a3a", "tonalRamp": ["#2b1c08", "#4f330f", "#764d18", "#9c6628", "#c78a3a", "#e0a24f", "#edc88b", "#f8e8cc"] },
+      "purple": { "role": "secondary", "displayName": "Heat Purple", "canonical": "#7d4687", "tonalRamp": ["#1e0f21", "#381c3d", "#582d60", "#7d4687", "#9c68a5", "#c590c9", "#ddbde0", "#f2e4f3"] },
+      "blue": { "role": "secondary", "displayName": "Quenched Blue", "canonical": "#2f5fb0", "tonalRamp": ["#0c1a33", "#142b57", "#1f4180", "#2f5fb0", "#5481cc", "#7ea6e6", "#b0c9f0", "#e3ecfa"] },
+      "part-plate": { "role": "neutral", "displayName": "Part Plate", "canonical": "#f4f5f7" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headline only." },
+      "headline": { "displayName": "Headline", "purpose": "Section h2." },
+      "title": { "displayName": "Title", "purpose": "h3, band titles, specification group headings." },
+      "numeral": { "displayName": "Numeral", "purpose": "Process band step numbers." },
+      "body": { "displayName": "Body", "purpose": "Paragraphs, 62ch measure." },
+      "lede": { "displayName": "Lede", "purpose": "Hero supporting line." },
+      "label": { "displayName": "Label", "purpose": "Nav, buttons, form labels, captions." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Button, image and FAQ marker transitions." },
+      { "name": "band-fill", "value": "clip-path inset(100% 0 0 0) to inset(0), view timeline entry 0% to 55%, staggered 8% per band", "purpose": "Process bands fill in order on scroll." },
+      { "name": "coupon-heat", "value": "clip-path inset(0 100% 0 0) to open, 1.5s power3.inOut (GSAP)", "purpose": "Hero coupon sweeps straw to blue on load; skipped for reduced motion." }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "62rem" },
+      { "name": "mobile", "value": "36rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Fill Button",
+      "kind": "button",
+      "refersTo": "button-fill",
+      "description": "Primary action: send your drawing.",
+      "html": "<a class=\"ds-btn ds-btn-fill\" href=\"#\">Send your drawing</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:.6rem;padding:1.1rem 1.75rem;font:700 1.125rem/1.2 'Saira Variable',system-ui,sans-serif;font-stretch:105%;text-decoration:none;border:2px solid #e6c97a;cursor:pointer;transition:background .25s cubic-bezier(.16,1,.3,1),color .25s cubic-bezier(.16,1,.3,1)}.ds-btn-fill{background:#e6c97a;color:#1d2024}.ds-btn-fill:hover{background:#f1dc9b}.ds-btn:focus-visible{outline:3px solid #e6c97a;outline-offset:3px}.ds-btn:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Secondary action: WhatsApp.",
+      "html": "<a class=\"ds-btn ds-btn-line\" href=\"#\">WhatsApp us</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:.6rem;padding:1.1rem 1.75rem;font:700 1.125rem/1.2 'Saira Variable',system-ui,sans-serif;font-stretch:105%;text-decoration:none;border:2px solid #e6c97a;cursor:pointer;transition:background .25s,color .25s}.ds-btn-line{background:transparent;color:#e6c97a}.ds-btn-line:hover{background:#e6c97a;color:#1d2024}.ds-btn:focus-visible{outline:3px solid #e6c97a;outline-offset:3px}.ds-btn:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Enquiry form field on graphite.",
+      "html": "<label class=\"ds-label\">Your name<input class=\"ds-input\" /></label>",
+      "css": ".ds-label{display:grid;gap:.4rem;color:#eef0f2;font:600 .975rem 'Saira Variable',system-ui,sans-serif}.ds-input{font:inherit;color:#eef0f2;background:#262a30;border:1px solid #3a4046;padding:.85rem 1rem;border-radius:0;width:100%}.ds-input:focus{outline:3px solid #e6c97a;outline-offset:0;border-color:#e6c97a}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "button-line",
+      "description": "Sticky text nav with straw hover underline and a straw quote link.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Process</a><a href=\"#\">Parts</a><a href=\"#\">Specification</a><a class=\"ds-quote\" href=\"#\">Request a quote</a></nav>",
+      "css": ".ds-nav{display:flex;gap:2rem;align-items:center;padding:1rem;background:#1d2024;border-bottom:1px solid #3a4046;font:600 1rem 'Saira Variable',system-ui,sans-serif}.ds-nav a{color:#eef0f2;text-decoration:none;padding-block:.5rem;border-bottom:2px solid transparent;transition:border-color .2s}.ds-nav a:hover{border-color:#e6c97a}.ds-nav .ds-quote{color:#e6c97a}"
+    },
+    {
+      "name": "Process Bands",
+      "kind": "custom",
+      "refersTo": "band-straw",
+      "description": "Four temper colour fields in order, one per stage.",
+      "html": "<div class=\"ds-bands\"><div class=\"ds-band b1\"><span>1</span><h3>Sand casting</h3></div><div class=\"ds-band b2\"><span>2</span><h3>Machining</h3></div><div class=\"ds-band b3\"><span>3</span><h3>Assembling</h3></div><div class=\"ds-band b4\"><span>4</span><h3>Finished part</h3></div></div>",
+      "css": ".ds-bands{display:grid;grid-template-columns:repeat(4,1fr);font-family:'Saira Variable',system-ui,sans-serif}.ds-band{padding:1.5rem;min-height:16rem;display:flex;flex-direction:column}.ds-band span{font-size:4.5rem;font-weight:850;font-stretch:112%;line-height:.85}.ds-band h3{margin:auto 0 0;font-size:1.5rem;font-weight:800;font-stretch:112%;line-height:1.1}.b1{background:#e6c97a;color:#1d2024}.b2{background:#c78a3a;color:#1d2024}.b3{background:#7d4687;color:#fff}.b4{background:#2f5fb0;color:#fff}"
+    },
+    {
+      "name": "Coupon",
+      "kind": "custom",
+      "refersTo": "band-straw",
+      "description": "Hero temper gradient field with a four-stage strip.",
+      "html": "<div class=\"ds-coupon\"><ol class=\"ds-stages\"><li><b>1</b>Sand casting</li><li><b>2</b>Machining</li><li><b>3</b>Assembling</li><li><b>4</b>Finished part</li></ol></div>",
+      "css": ".ds-coupon{position:relative;aspect-ratio:630/640;max-width:420px;background:linear-gradient(90deg,#e6c97a 0%,#c78a3a 28%,#7d4687 62%,#2f5fb0 100%);overflow:hidden;font-family:'Saira Variable',system-ui,sans-serif}.ds-stages{position:absolute;inset:auto 0 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:0;padding:1rem 5%;background:rgba(29,32,36,.94);color:#eef0f2;font-weight:600;font-size:.8rem;line-height:1.2;list-style:none}.ds-stages b{display:block;font-size:1.75rem;font-weight:850;font-stretch:112%;line-height:1}.ds-stages li:nth-child(1) b{color:#e6c97a}.ds-stages li:nth-child(2) b{color:#e0a24f}.ds-stages li:nth-child(3) b{color:#c590c9}.ds-stages li:nth-child(4) b{color:#7ea6e6}"
+    },
+    {
+      "name": "Specification Table",
+      "kind": "custom",
+      "refersTo": "spec-row",
+      "description": "Hairline definition rows under a straw-ruled heading.",
+      "html": "<div class=\"ds-spec\"><h3>Casting</h3><div class=\"ds-row\"><span>Process</span><b>Sand casting, shell molding</b></div><div class=\"ds-row\"><span>Weight</span><b>Up to 150 kg</b></div></div>",
+      "css": ".ds-spec{background:#262a30;padding:1.5rem;color:#eef0f2;font-family:'Saira Variable',system-ui,sans-serif}.ds-spec h3{margin:0;padding-bottom:.85rem;border-bottom:2px solid #e6c97a;font-size:1.5rem;font-weight:800;font-stretch:112%;line-height:1.1}.ds-row{display:grid;grid-template-columns:8rem 1fr;gap:1.5rem;padding:.9rem 0;border-bottom:1px solid #3a4046}.ds-row span{color:#c3c8ce}.ds-row b{font-weight:500}"
+    },
+    {
+      "name": "Industry Chip",
+      "kind": "chip",
+      "refersTo": "industry-chip",
+      "description": "Square hairline outline chip.",
+      "html": "<span class=\"ds-chip\">Valve</span>",
+      "css": ".ds-chip{display:inline-block;border:1px solid #3a4046;padding:.5rem 1rem;color:#eef0f2;font:600 1.125rem 'Saira Variable',system-ui,sans-serif}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Heated Coupon",
+    "overview": "A steel test coupon heated along its length shows the temper colours in order: pale straw, bronze, purple, blue. The page borrows that sequence as its only colour and as its spine. The same order numbers Armour's four steps (sand casting, machining, assembling, finished part), so colour carries meaning and is never decoration. Everything else is graphite and cool grey ink, set in Saira, a wide engineered grotesque.",
+    "keyCharacteristics": [
+      "Graphite ground (#1d2024) with a white reversed logo; light type on dark throughout.",
+      "Four temper colours own regions: the coupon, the four process bands, the enquiry field and the network rule.",
+      "Saira variable with width pushed to 112% for display and 100% for text.",
+      "Hairline rules (#3a4046), square corners, no shadows, no cards.",
+      "One straw accent for every action and every focus ring."
+    ],
+    "rules": [
+      { "name": "The Temper Order Rule", "body": "Straw, bronze, purple, blue always run in that order, left to right or top to bottom, and always map to stages 1 to 4. Never use them as unordered category colors.", "section": "colors" },
+      { "name": "The Colour Is A Field Rule", "body": "Temper colours appear as filled regions or gradients, never as thin borders, tags or icon tints. The one thin use of the whole scale is the 6px network rule.", "section": "colors" },
+      { "name": "The Width Carries Rank Rule", "body": "Rank is set by weight 800 or more and width 112% together; body stays at 100% width. Never add a second family.", "section": "typography" },
+      { "name": "The No Shadow Rule", "body": "No box-shadow anywhere. Separation is a hairline, a tone step, or a colour field.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep the ground graphite (#1d2024) and use temper colours only as ordered fields: #e6c97a, #c78a3a, #7d4687, #2f5fb0.",
+      "Do use straw (#e6c97a) as the sole action and focus colour, with a 3px outline offset 3px.",
+      "Do set rank with Saira weight 800 to 850 at 112% width, and body at 400 and 100%.",
+      "Do separate content with 1px #3a4046 hairlines and tonal graphite (#262a30), keeping corners square.",
+      "Do present capability as definition rows (term, value, optional muted note) and label outsourced work in the note line.",
+      "Do keep content visible by default; animate only via a script-added .js class and honour prefers-reduced-motion."
+    ],
+    "donts": [
+      "Don't add cards, rounded tiles, icon tiles, drop shadows or a second typeface.",
+      "Don't use temper colours as thin tags, borders (outside the 6px network rule) or unordered categories.",
+      "Don't fall back to a dark photo with a red button; the colour is the straw and the metal."
+    ]
+  }
+}

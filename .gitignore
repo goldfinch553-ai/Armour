@@ -1,0 +1,10 @@
+node_modules
+dist
+.astro
+.impeccable/shots
+.impeccable/review
+.claude/
+.impeccable/mocks
+.impeccable/live
+.DS_Store
+Brochure_*.pdf

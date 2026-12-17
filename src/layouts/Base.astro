@@ -1,0 +1,38 @@
+---
+import '../styles/global.css';
+const { title, description } = Astro.props;
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Armour Technocast India',
+  description,
+  email: 'info@armourcasttech.com',
+  telephone: '+91 98244 49493',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '38, 39, JK Industrial Zone, Vishal Gate 2, Khokhaddad-Kotdasangani Road, Piplana',
+    addressLocality: 'Rajkot',
+    addressRegion: 'Gujarat',
+    postalCode: '360024',
+    addressCountry: 'IN',
+  },
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#1d2024" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <script type="application/ld+json" set:html={JSON.stringify(org)} />
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

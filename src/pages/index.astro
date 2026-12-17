@@ -1,0 +1,274 @@
+---
+import Base from '../layouts/Base.astro';
+
+const wa = 'https://wa.me/919824449493?text=' + encodeURIComponent('Hello Armour Technocast, I would like to request a quote for a casting.');
+const faqs = [
+  ['What parts can Armour Technocast cast?', 'Armour casts metal parts for valve, pump, general engineering and automotive customers, to the customer’s drawing. Parts are made by sand casting or shell molding, up to 150 kg.'],
+  ['Which materials are available?', 'Cast iron in grades FG150, FG200, FG220, FG250 and FG300, and ductile iron from 400/18 to 700/2 (ductile iron is outsourced). Other grades can be supplied to the customer’s specification, to standards such as ASTM, ASME, AISI, SAE, DIN, EN, JIS and IS.'],
+  ['Does Armour machine and finish castings?', 'Yes. Castings are machined on CNC and VMC machines, lathes and drill machines, and shot blasted. Parts can be supplied raw, finished or assembled, as the customer requires.'],
+  ['How is casting quality checked?', 'The laboratory covers chemical analysis, spectrometer and carbon-silicon analysis, tensile, impact, hardness, micro-structure and roughness testing, with NDT by RT, UT, MP and DP. Measuring instruments include vernier callipers, height gauges, air gauges and micrometers.'],
+  ['How do I request a quote?', 'Send your drawing with the material, quantity and standard you need, using the form below, WhatsApp on +91 98244 49493, or email info@armourcasttech.com.'],
+  ['Where is Armour Technocast India located?', 'The foundry is in Piplana, Rajkot, Gujarat, India. Armour serves customers across India through a network of cities including Ahmedabad, Mumbai, Pune, Bangalore, Hyderabad, Chennai and Delhi.'],
+];
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+const cities = ['Ahmedabad', 'Mumbai', 'Pune', 'Bangalore', 'Hyderabad', 'Chennai', 'Delhi', 'Lucknow', 'Ludhiana', 'Gurgaon', 'Roorkee', 'Raipur'];
+const waIcon = 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.4.1.1.1.6-.1 1.1Z';
+---
+<Base
+  title="Armour Technocast India | Sand castings, machining and assembly, Rajkot"
+  description="Armour Technocast India casts, machines and assembles metal parts to your drawing in Rajkot, Gujarat. Cast iron FG150 to FG300, ductile iron, parts up to 150 kg. Send a drawing for a quote."
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+
+  <a class="sr" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Armour Technocast India, home"><img src="/img/logo/armour-logo-reversed.png" alt="Armour Technocast India" width="1150" height="1050" /></a>
+      <nav class="nav" aria-label="Main">
+        <a href="#process">Process</a>
+        <a href="#parts">Parts</a>
+        <a href="#specification">Specification</a>
+        <a href="#faq">Questions</a>
+        <a class="quote" href="#quote">Request a quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="h1">
+      <div class="wrap">
+        <div>
+          <h1 id="h1"><span>Sand mould</span> <span>to finished</span> <span>part.</span></h1>
+          <p class="lede">Armour casts, machines and assembles metal parts to your drawing, in Rajkot.</p>
+          <div class="actions">
+            <a class="btn btn-fill" href="#quote">Send your drawing</a>
+            <a class="btn btn-line" href={wa}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={waIcon} /></svg>WhatsApp us</a>
+          </div>
+        </div>
+        <div class="coupon" id="coupon">
+          <img src="/img/parts/impeller.webp" alt="A cast impeller with ten vanes, shot blasted and machined at the hub" width="843" height="828" fetchpriority="high" />
+          <ol class="stages" aria-label="The four stages of making a part">
+            <li><b>1</b>Sand casting</li>
+            <li><b>2</b>Machining</li>
+            <li><b>3</b>Assembling</li>
+            <li><b>4</b>Finished part</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <div class="facts">
+      <div class="wrap">
+        <ul>
+          <li>Cast iron FG150 to FG300<small>and ductile iron (outsourced), to your grade</small></li>
+          <li>Up to 150 kg<small>per part</small></li>
+          <li>20+ years in casting<small>Rajkot, Gujarat</small></li>
+          <li>Raw, finished or assembled<small>as you need it</small></li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="pad" id="process" aria-labelledby="process-h">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="process-h">One foundry, four stages.</h2>
+          <p>Your part moves from mould to machined, assembled and finished without changing supplier. Ask for any stage on its own, or all four.</p>
+        </div>
+      </div>
+      <div class="bands" id="bands">
+        <article class="band"><span class="n" aria-hidden="true">1</span><h3>Sand casting</h3><ul><li>Sand casting and shell molding</li><li>Cast iron, and ductile iron (outsourced)</li><li>Parts up to 150 kg</li></ul></article>
+        <article class="band"><span class="n" aria-hidden="true">2</span><h3>Machining</h3><ul><li>4 CNC machines for precision work</li><li>VMC for drilling, fixtures and pattern assembly</li><li>4 lathes for rough machining, plus drill machines</li></ul></article>
+        <article class="band"><span class="n" aria-hidden="true">3</span><h3>Assembling</h3><ul><li>Parts assembled as per customer demand</li><li>Supplied assembled when you ask for it</li></ul></article>
+        <article class="band"><span class="n" aria-hidden="true">4</span><h3>Finished part</h3><ul><li>Shot blasted surface</li><li>Heat treatment available: annealing, normalizing, hardening, tempering and more</li><li>Tested to your requirement</li></ul></article>
+      </div>
+    </section>
+
+    <section class="pad" id="parts" aria-labelledby="parts-h" style="padding-top:0">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="parts-h">Valves, pumps and engineering parts.</h2>
+          <p>Castings from our valve and general engineering ranges. Send a drawing for something different; the range is a starting point, not a limit.</p>
+        </div>
+        <div class="parts-grid">
+          <figure class="part p1"><img src="/img/parts/pump-casing.webp" alt="Cast iron pump casing with a bolted flange and machined face" loading="lazy" width="1037" height="828" /><figcaption>Pump casing</figcaption></figure>
+          <figure class="part"><img src="/img/parts/gate-valve.webp" alt="Flanged gate valve body in blue" loading="lazy" width="640" height="781" /><figcaption>Gate valve</figcaption></figure>
+          <figure class="part"><img src="/img/parts/butterfly-valve.webp" alt="Lug-type butterfly valve with gearbox and handwheel" loading="lazy" width="847" height="1100" /><figcaption>Butterfly valve</figcaption></figure>
+          <figure class="part"><img src="/img/parts/swing-check-valve.webp" alt="Flanged swing check valve with a bolted cover" loading="lazy" width="953" height="969" /><figcaption>Swing check valve</figcaption></figure>
+          <figure class="part"><img src="/img/parts/globe-valve.webp" alt="Flanged globe valve with a handwheel" loading="lazy" width="812" height="797" /><figcaption>Globe valve</figcaption></figure>
+          <figure class="part"><img src="/img/parts/air-valve.webp" alt="Double air valve for pipelines" loading="lazy" width="875" height="844" /><figcaption>Air valve</figcaption></figure>
+          <figure class="part"><img src="/img/parts/bracket-housing.webp" alt="Cast housing with a flanged bore and mounting lugs" loading="lazy" width="797" height="984" /><figcaption>Bracket housing</figcaption></figure>
+          <figure class="part"><img src="/img/parts/bell-carrier.webp" alt="Cast bell-shaped carrier with ribs and mounting holes" loading="lazy" width="844" height="844" /><figcaption>Bell carrier</figcaption></figure>
+          <figure class="part"><img src="/img/parts/flanged-housing.webp" alt="Six-lobed flanged housing with a machined bore" loading="lazy" width="671" height="640" /><figcaption>Flanged housing</figcaption></figure>
+          <div class="part-industries">
+            <h3>Industries we serve</h3>
+            <ul class="industries"><li>Valve</li><li>Pump</li><li>General engineering</li><li>Automotive</li><li>Others</li></ul>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+
+    <section class="pad" id="specification" aria-labelledby="spec-h" style="background:var(--ground-2)">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="spec-h">Specification.</h2>
+          <p>What buyers ask first, in one place. Anything not listed, ask us.</p>
+        </div>
+        <div class="spec">
+          <div>
+            <section>
+              <h3>Materials</h3>
+              <dl>
+                <div class="row"><dt>Cast iron</dt><dd>FG150, FG200, FG220, FG250, FG300 and others</dd></div>
+                <div class="row"><dt>Ductile iron</dt><dd>400/18, 400/15, 420/12, 500/7, 600/3, 700/2 and others<small>Outsourced</small></dd></div>
+                <div class="row"><dt>Other grades</dt><dd>To your specification, to ASTM, ASME, AMS, AISI, SAE, UNS, BS, DIN, EN, GOST, JIS, IS, WN, AS, GB, UNE, UNI, AFNOR and more</dd></div>
+              </dl>
+            </section>
+            <section>
+              <h3>Casting</h3>
+              <dl>
+                <div class="row"><dt>Process</dt><dd>Sand casting, shell molding, precision machining</dd></div>
+                <div class="row"><dt>Weight</dt><dd>Up to 150 kg</dd></div>
+                <div class="row"><dt>Surface</dt><dd>Shot blasted</dd></div>
+                <div class="row"><dt>Supplied as</dt><dd>Raw, finished, assembled, or as per your demand</dd></div>
+                <div class="row"><dt>Accuracy</dt><dd>As per standard or your requirement</dd></div>
+              </dl>
+            </section>
+            <section>
+              <h3>Heat treatment</h3>
+              <dl>
+                <div class="row"><dt>Processes</dt><dd>Solution annealing, normalizing, annealing, stress relieving, hardening, case hardening, induction hardening, tempering, carbo nitriding<small>Ask which are carried out in-house and which by partners.</small></dd></div>
+              </dl>
+            </section>
+          </div>
+          <div>
+            <section>
+              <h3>Machining</h3>
+              <dl>
+                <div class="row"><dt>CNC</dt><dd>Precision machining, 250 by 650<small>4 machines, KTM Techno Solutions</small></dd></div>
+                <div class="row"><dt>VMC</dt><dd>Precision drilling, fixtures and pattern assembly, 8050<small>KTM Techno Solutions</small></dd></div>
+                <div class="row"><dt>Lathes</dt><dd>Rough machining<small>4 machines</small></dd></div>
+                <div class="row"><dt>Drilling</dt><dd>Drill machines in variable sizes</dd></div>
+              </dl>
+            </section>
+            <section>
+              <h3>Laboratory and testing</h3>
+              <dl>
+                <div class="row"><dt>Material</dt><dd>Chemical analysis, spectrometer, carbon silicon analyser, micro-structure</dd></div>
+                <div class="row"><dt>Mechanical</dt><dd>Tensile, impact, hardness</dd></div>
+                <div class="row"><dt>Surface</dt><dd>Roughness test</dd></div>
+                <div class="row"><dt>NDT</dt><dd>All types, such as RT, UT, MP, DP</dd></div>
+                <div class="row"><dt>Measuring</dt><dd>Vernier callipers, height gauges, air gauges, micrometers</dd></div>
+                <div class="row"><dt>Location</dt><dd>Ask which tests are carried out in-house and which by partners.</dd></div>
+              </dl>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pad network" aria-labelledby="net-h">
+      <div class="wrap">
+        <h2 id="net-h">Serving buyers across India.</h2>
+        <p class="export">Buyers outside India: send the drawing, the material standard and the destination, and we will reply with questions or a quote.</p>
+        <ul class="cities">
+          {cities.map((c) => <li>{c}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="pad faq" id="faq" aria-labelledby="faq-h">
+      <div class="wrap">
+        <div class="head"><h2 id="faq-h">Questions buyers ask.</h2><p>Short answers. For anything else, send your drawing.</p></div>
+        {faqs.map(([q, a]) => (
+          <details><summary>{q}</summary><p>{a}</p></details>
+        ))}
+      </div>
+    </section>
+
+    <section class="pad enquiry" id="quote" aria-labelledby="quote-h">
+      <div class="wrap grid">
+        <div>
+          <h2 id="quote-h">Send your drawing.</h2>
+          <p style="margin-top:1.5rem;font-size:1.25rem;font-weight:500;color:var(--ground)">Tell us the part, material and quantity. We reply with questions or a quote.</p>
+          <p class="direct">
+            WhatsApp: <a href={wa}>+91 98244 49493</a><br />
+            Email: <a href="mailto:info@armourcasttech.com">info@armourcasttech.com</a>
+          </p>
+        </div>
+        <form id="quote-form" novalidate>
+          <div class="f2">
+            <label>Your name<input name="name" autocomplete="name" required /></label>
+            <label>Company<input name="company" autocomplete="organization" /></label>
+          </div>
+          <div class="f2">
+            <label>Email<input name="email" type="email" autocomplete="email" required /></label>
+            <label>Phone or WhatsApp<input name="phone" type="tel" autocomplete="tel" /></label>
+          </div>
+          <div class="f2">
+            <label>Material<input name="material" placeholder="e.g. FG250 or 500/7" /></label>
+            <label>Quantity<input name="qty" placeholder="Pieces per order" /></label>
+          </div>
+          <label>Country or destination<input name="country" autocomplete="country-name" placeholder="Where the parts will be used" /></label>
+          <label>About the part<textarea name="about" placeholder="Weight, size, standard, machining needed"></textarea></label>
+          <p class="hint">Attach your drawing in the email that opens, or send it on WhatsApp.</p>
+          <div class="form-actions">
+            <button class="btn btn-fill" type="submit">Write the email</button>
+            <a class="btn btn-line" href={wa}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={waIcon} /></svg>WhatsApp instead</a>
+          </div>
+          <p class="hint" id="form-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <img src="/img/logo/armour-logo-reversed.png" alt="" width="1150" height="1050" />
+      <address>
+        <strong>Armour Technocast India</strong><br />
+        Foundry: 38, 39, JK Industrial Zone, Vishal Gate 2, Khokhaddad-Kotdasangani Road, Piplana, Rajkot, Gujarat 360024<br />
+        <a href="tel:+919824449493">+91 98244 49493</a> &middot; <a href="mailto:info@armourcasttech.com">info@armourcasttech.com</a>
+      </address>
+    </div>
+  </footer>
+
+  <script>
+    import { gsap } from 'gsap';
+
+    const root = document.documentElement;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches || location.search.includes('still');
+
+    // enquiry form: builds an email; no server needed
+    const form = document.getElementById('quote-form') as HTMLFormElement;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      const msg = document.getElementById('form-msg')!;
+      if (!d.name?.trim() || !/^\S+@\S+\.\S+$/.test(d.email || '')) {
+        msg.textContent = 'Please add your name and a valid email so we can reply.';
+        (form.elements.namedItem(d.name?.trim() ? 'email' : 'name') as HTMLElement).focus();
+        return;
+      }
+      const body = ['Name: ' + d.name, 'Company: ' + (d.company || '-'), 'Email: ' + d.email, 'Phone: ' + (d.phone || '-'), 'Material: ' + (d.material || '-'), 'Quantity: ' + (d.qty || '-'), 'Country: ' + (d.country || '-'), '', d.about || '', '', '(Drawing attached)'].join('\n');
+      window.location.href = 'mailto:info@armourcasttech.com?subject=' + encodeURIComponent('Quote request: ' + (d.company || d.name)) + '&body=' + encodeURIComponent(body);
+      msg.textContent = 'Your email app should open with the details filled in. Please attach your drawing.';
+    });
+
+    if (!reduce) {
+      root.classList.add('js');
+      const ease = 'expo.out';
+      const tl = gsap.timeline({ defaults: { ease } });
+      // the coupon "heats": colour sweeps in from the straw end to the blue end
+      tl.from('#coupon', { clipPath: 'inset(0 100% 0 0)', duration: 1.5, ease: 'power3.inOut' }, 0)
+        .from('#coupon > img', { scale: 1.08, duration: 1.8 }, 0)
+        .from('.hero h1 span', { yPercent: 40, opacity: 0, duration: 1.1, stagger: 0.09 }, 0.1)
+        .from('.hero .lede, .hero .actions', { y: 16, opacity: 0, duration: 0.9, stagger: 0.1 }, 0.55)
+        .from('.stages li', { y: 14, opacity: 0, duration: 0.8, stagger: 0.18 }, 0.7);
+    }
+  </script>
+</Base>
