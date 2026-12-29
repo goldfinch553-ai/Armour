@@ -4,13 +4,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
-  },
-  "dependencies": {
-    "@fontsource-variable/saira": "^5.3.1",
-    "astro": "^7.5.2",
-    "gsap": "^3.15.1"
+    "dev": "python3 -m http.server 4321 --bind 127.0.0.1",
+    "build": "node -e \"const fs = require('node:fs'); for (const name of ['index.html', 'style.css', 'motion.css', 'app.js', 'motion.js', 'drum.js', 'assets']) fs.cpSync(name, 'dist/' + name, {recursive: true})\"",
+    "preview": "python3 -m http.server 4321 --bind 127.0.0.1 --directory dist"
   }
 }

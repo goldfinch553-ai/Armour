@@ -1,0 +1,60 @@
+/* Hero controls and the layered foundry scene */
+#pour{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .48s}
+.hero-images img:first-child.visible ~ #pour{opacity:1}
+.hero-images{transform-origin:68% 82%}
+.hero{overflow:hidden}
+.hero-images img{transition:opacity .95s ease}
+.hero-images img:nth-child(2){transform-origin:79% 54%}
+.hero-images img:nth-child(3){transform-origin:85% 35%}
+.playback{display:grid;place-items:center;width:38px;height:40px;color:#fff;transition:color .25s}
+.playback:hover{color:var(--fire)}
+.playback svg{width:18px;stroke-width:3.3}
+.playback .play{stroke-width:1;fill:currentColor;display:none}
+.paused .playback .play{display:block}
+.paused .playback .pause{display:none}
+.track span{width:100%;transition:none;transform-origin:left}
+.title-line{display:block;overflow:clip;overflow-clip-margin:.145em;padding-inline:.065em;margin-inline:-.065em}
+.title-line>span{display:block;width:fit-content}
+.hero .actions .btn:first-child{min-width:208px}
+.hero .intro p{min-height:3.2em}
+html:not(.paused) .scroll span:after{animation:wheel 1.8s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(-3px)}24%{opacity:1}80%,100%{opacity:0;transform:translateY(8px)}}
+header:after{content:'';position:absolute;bottom:-1px;width:100%;height:2px;background:var(--fire);transform-origin:left;transform:scaleX(var(--read,0))}
+.visual{border-radius:7px;overflow:hidden}
+.metrics dd{font-variant-numeric:tabular-nums}
+.checks article{position:relative}
+.checks article:before{content:'';height:2px;background:var(--fire);position:absolute;inset:0 8px auto;transform-origin:left;transform:scaleX(0);transition:transform .6s}
+.checks article:hover:before{transform:scaleX(1)}
+html:not(.paused) dialog[open]{animation:pop .38s cubic-bezier(.16,.7,.24,1)}
+html:not(.paused) dialog[open]::backdrop{animation:fade .3s}
+html:not(.paused) .open nav,html:not(.paused) details[open] p,html:not(.paused) #review:not([hidden]){animation:rise .44s ease-out both}
+@keyframes pop{from{opacity:0;transform:translateY(28px) scale(.96)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes fade{from{opacity:0}}
+@media(max-width:760px){
+  .hero .actions .btn:first-child{min-width:0}
+}
+@media(max-width:540px){
+  #pour{height:62%}
+  .hero .intro p{min-height:4.65em}
+  .controls{gap:9px}
+  .playback{width:28px}
+  .track{width:clamp(42px,15vw,74px)}
+}
+@media(max-width:360px){.hero .intro p{min-height:6.2em}}
+@media(prefers-reduced-motion:reduce){
+  html:not(.paused) .scroll span:after{animation:none}
+}
+#pour{mix-blend-mode:screen}
+.turntable{position:relative;display:block;isolation:isolate;height:100%;width:100%}
+.turntable:before{position:absolute;content:'';top:var(--shadow-y,88%);transform:translateY(-50%);height:17%;left:14%;width:72%;background:radial-gradient(ellipse,rgba(24,23,22,.32),rgba(24,23,22,.12) 36%,transparent 70%);z-index:-1}
+.turntable canvas{width:100%;height:100%;display:block}
+.range-art .turntable{position:absolute;inset:0}
+#catalog .turntable{cursor:grab;touch-action:pan-y}
+#catalog .turntable:active{cursor:grabbing}
+#catalog .turntable:focus-visible{outline:2px solid var(--fire);outline-offset:-2px}
+#pour,.hero-images img:first-child{transform-origin:68% 56%}
+@media(max-width:540px){
+  #pour,.hero-images img:first-child{transform-origin:56% 55%}
+  .hero-images:after{background:linear-gradient(180deg,#050505c9,transparent 18%,transparent 35%,#0a0a0ae0 54%,#0a0a0a 62%),linear-gradient(90deg,#08080866,transparent)}
+}
